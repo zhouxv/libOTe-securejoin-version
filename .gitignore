@@ -18,7 +18,7 @@ CMakeSettings.json
 
 *.a
 *.args.json
-libOTe/config.h
+SecureJoinOTe/config.h
 frontend/frontend_libOTe
 
 .DS_Store

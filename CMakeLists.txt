@@ -87,13 +87,11 @@ include(cmake/buildOptions.cmake)
 include(cmake/libOTeDepHelper.cmake)
 
 
-
-
 #############################################
 #               Build libOTe                #
 #############################################
-file(REMOVE ${CMAKE_CURRENT_LIST_DIR}/libOTe/config.h)
-configure_file(libOTe/config.h.in libOTe/config.h)
+file(REMOVE ${CMAKE_CURRENT_LIST_DIR}/SecureJoinOTe/config.h)
+configure_file(SecureJoinOTe/config.h.in SecureJoinOTe/config.h)
 
 if(ENABLE_SIMPLESTOT_ASM AND (NOT MSVC))
     add_subdirectory(thirdparty/SimplestOT)
@@ -103,14 +101,7 @@ if(ENABLE_MR_KYBER AND (NOT MSVC))
     add_subdirectory(thirdparty/KyberOT)
 endif()
 
-add_subdirectory(libOTe)
-add_subdirectory(libOTe_Tests)
-
-#############################################
-#              Build Frontend               #
-#############################################
-add_subdirectory(frontend)
-
+add_subdirectory(SecureJoinOTe)
 
 
 #############################################

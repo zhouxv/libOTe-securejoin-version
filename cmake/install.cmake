@@ -14,7 +14,7 @@ include(CMakePackageConfigHelpers)
 configure_package_config_file(
     "${CMAKE_CURRENT_LIST_DIR}/Config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/libOTeConfig.cmake"
-    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libOTe
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SecureJoinOTe
     NO_SET_AND_CHECK_MACRO
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
@@ -23,7 +23,7 @@ if(NOT DEFINED libOTe_VERSION_MAJOR)
     message("\n\n\n\n warning, libOTe_VERSION_MAJOR not defined ${libOTe_VERSION_MAJOR}")
 endif()
 
-set_property(TARGET libOTe PROPERTY VERSION ${libOTe_VERSION})
+set_property(TARGET SecureJoinOTe PROPERTY VERSION ${libOTe_VERSION})
 
 # generate the version file for the config file
 configure_file(
@@ -48,11 +48,11 @@ install(FILES
     "${CMAKE_CURRENT_BINARY_DIR}/libOTeConfigVersion.cmake"
     "${CMAKE_CURRENT_BINARY_DIR}/libOTeDepHelper.cmake"
     "${CMAKE_CURRENT_BINARY_DIR}/libOTePreamble.cmake"
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libOTe
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SecureJoinOTe
 )
 
 set(exportLibs
-    "libOTe;libOTe_Tests;")
+    "SecureJoinOTe;")
 
 if(LIBOTE_SHARED)
     set(exportLibs "${exportLibs}libOTeShared;")
@@ -85,26 +85,21 @@ install(
 
 # install headers
 install(
-    DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../libOTe/
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/libOTe
+    DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../SecureJoinOTe/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/SecureJoinOTe
     FILES_MATCHING PATTERN "*.h")
 
 #install config header
 install(
-    DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/libOTe"
+    DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/SecureJoinOTe"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/"
     FILES_MATCHING PATTERN "*.h")
 
-# install test headers
-install(
-    DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../libOTe_Tests/
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/libOTe_Tests
-    FILES_MATCHING PATTERN "*.h")
 
 # install config
 install(EXPORT libOTeTargets
     FILE libOTeTargets.cmake
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/libOTe
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SecureJoinOTe
     NAMESPACE oc::
 )
 export(EXPORT libOTeTargets
