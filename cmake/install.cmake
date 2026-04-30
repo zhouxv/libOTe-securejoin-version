@@ -55,7 +55,7 @@ set(exportLibs
     "SecureJoinOTe;")
 
 if(LIBOTE_SHARED)
-    set(exportLibs "${exportLibs}libOTeShared;")
+    set(exportLibs "${exportLibs}SecureJoinOTeShared;")
 endif()
 
 if(ENABLE_MR_KYBER)
@@ -81,7 +81,7 @@ endif()
 install(
     TARGETS ${exportLibs}
     DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    EXPORT libOTeTargets)
+    EXPORT SecureJoinOTeTargets)
 
 # install headers
 install(
@@ -97,12 +97,12 @@ install(
 
 
 # install config
-install(EXPORT libOTeTargets
-    FILE libOTeTargets.cmake
+install(EXPORT SecureJoinOTeTargets
+    FILE SecureJoinOTeTargets.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/SecureJoinOTe
     NAMESPACE oc::
 )
-export(EXPORT libOTeTargets
-    FILE "${CMAKE_CURRENT_BINARY_DIR}/libOTeTargets.cmake"
+export(EXPORT SecureJoinOTeTargets
+    FILE "${CMAKE_CURRENT_BINARY_DIR}/SecureJoinOTeTargets.cmake"
     NAMESPACE oc::
 )
