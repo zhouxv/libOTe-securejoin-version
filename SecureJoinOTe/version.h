@@ -3,6 +3,8 @@
 #include "coproto/coproto.h"
 #include "macoro/macros.h"
 #include <cryptoTools/Common/Defines.h>
+#include <cryptoTools/Common/Matrix.h>
+#include <cryptoTools/Common/MatrixView.h>
 #include <cryptoTools/Crypto/PRNG.h>
 
 #define LIBOTE_VERSION_MAJOR 2
