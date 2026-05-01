@@ -19,6 +19,8 @@ using coproto::task;
 using Socket = coproto::Socket;
 using oc::BitVector;
 using oc::block;
+using oc::Matrix;
+using oc::MatrixView;
 using oc::PRNG;
 using oc::span;
 using oc::u64;

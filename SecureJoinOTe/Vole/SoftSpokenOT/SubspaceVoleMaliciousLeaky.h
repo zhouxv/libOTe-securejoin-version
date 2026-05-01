@@ -170,7 +170,7 @@ public:
     for (u64 i = 0; i < fieldBits; ++i) {
       u64 output = 0;
       for (u64 j = 0; j < finalHashRows(fieldBits); ++j, ++finalHashKey)
-        output |= (u64)(popcount(*finalHashKey & x) & 1) << j;
+        output |= (u64)(oc::popcount(*finalHashKey & x) & 1) << j;
       finalHash[i] = output;
     }
   }
@@ -193,9 +193,9 @@ public:
 
       u64 outputRow = 0;
       for (int j = 2 * fieldBits - 2; j >= std::max((int)fieldBits - 1, 0); --j)
-        outputRow = outputRow << 1 | (popcount(outputRowNoPopcnt[j]) & 1ul);
+        outputRow = outputRow << 1 | (oc::popcount(outputRowNoPopcnt[j]) & 1ul);
       for (int j = (int)fieldBits - 2; j >= 0; --j) {
-        outputRow = outputRow << 1 | (popcount(outputRowNoPopcnt[j]) & 1ul);
+        outputRow = outputRow << 1 | (oc::popcount(outputRowNoPopcnt[j]) & 1ul);
 
         // Apply modular reduction to put it in GF(2^mFieldBits)
         outputRow ^= -((outputRow >> fieldBits) & 1ul) & mod;

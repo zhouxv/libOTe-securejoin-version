@@ -125,16 +125,16 @@ u64 getGeneratorWeightx2(Code &encoder, bool verbose, Count c = {}) {
       u64 weight = 0;
       if (i == i2) {
         for (u64 j = 0; j < N; ++j) {
-          weight += popcount(gg[j].template get<u64>(0)) +
-                    popcount(gg[j].template get<u64>(1));
+          weight += oc::popcount(gg[j].template get<u64>(0)) +
+                    oc::popcount(gg[j].template get<u64>(1));
         }
 
       } else {
         auto gg2 = G.data(i2);
         for (u64 j = 0; j < N; ++j) {
           auto gj = gg[j] ^ gg2[j];
-          weight += popcount(gj.template get<u64>(0)) +
-                    popcount(gj.template get<u64>(1));
+          weight += oc::popcount(gj.template get<u64>(0)) +
+                    oc::popcount(gj.template get<u64>(1));
         }
       }
 
@@ -233,8 +233,8 @@ u64 getGeneratorWeight2(Code &encoder, bool verbose, Count c = {}) {
     // We want g[j, i+p] = x[j,p]
     for (u64 j = 0; j < k; ++j) {
       for (u64 b = 0; b < x[j].mVal.size(); ++b) {
-        weights[j] += popcount(x[j].mVal[b].get<u64>(0)) +
-                      popcount(x[j].mVal[b].get<u64>(1));
+        weights[j] += oc::popcount(x[j].mVal[b].get<u64>(0)) +
+                      oc::popcount(x[j].mVal[b].get<u64>(1));
       }
     }
 

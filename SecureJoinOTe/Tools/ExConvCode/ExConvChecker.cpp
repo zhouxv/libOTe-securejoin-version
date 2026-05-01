@@ -58,7 +58,7 @@ u64 getAccWeight(ExConvCode &encoder, u64 trials) {
         sum = sum ^ G(j, idx);
       }
 
-      weight += popcount(sum.get<u64>(0)) + popcount(sum.get<u64>(1));
+      weight += oc::popcount(sum.get<u64>(0)) + oc::popcount(sum.get<u64>(1));
       // weight += g(i, j);
     }
 
